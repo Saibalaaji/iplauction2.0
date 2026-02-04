@@ -1,0 +1,84 @@
+:root {
+  --bg-base: #060a0f;
+  --bg-surface: #0d1319;
+  --bg-elevated: #141c24;
+  --bg-glass: rgba(13, 19, 25, 0.7);
+  --border: #2a3544;
+  --border-subtle: #1a2330;
+  --border-glow: rgba(212, 175, 55, 0.3);
+  --text-primary: #f4f7fa;
+  --text-secondary: #9ca8b8;
+  --text-muted: #5c6b7a;
+  --accent: #e4b429;
+  --accent-soft: #f5d76e;
+  --accent-hover: #ecc94b;
+  --accent-muted: rgba(228, 180, 41, 0.18);
+  --accent-glow: rgba(228, 180, 41, 0.25);
+  --accent-secondary: #38bdf8;
+  --accent-secondary-muted: rgba(56, 189, 248, 0.15);
+  --success: #22c55e;
+  --success-hover: #16a34a;
+  --danger: #ef4444;
+  --danger-hover: #dc2626;
+  --radius: 10px;
+  --radius-lg: 14px;
+  --radius-xl: 18px;
+  --shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+  --shadow-lg: 0 8px 24px rgba(0, 0, 0, 0.4);
+  --shadow-glow: 0 0 24px var(--accent-glow);
+  --transition: 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  min-height: 100vh;
+  color: var(--text-primary);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  line-height: 1.5;
+  position: relative;
+  background-color: #0a0e14;
+}
+
+/* Background layer - brighter & more vibrant (filter only on this layer) */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background-image:
+    linear-gradient(180deg, rgba(4, 8, 12, 0.42) 0%, rgba(4, 8, 12, 0.35) 50%, rgba(4, 8, 12, 0.45) 100%),
+    url('./assets/bg.jpg');
+  background-size: 100% 100%, cover;
+  background-position: center, center;
+  background-attachment: fixed, fixed;
+  background-repeat: no-repeat, no-repeat;
+  filter: brightness(1.35) saturate(1.2);
+}
+
+h1, h2, .font-display {
+  font-family: 'Outfit', 'Plus Jakarta Sans', sans-serif;
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+}
+
+select,
+input {
+  font-family: inherit;
+}
+
+button:focus-visible,
+select:focus-visible,
+input:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}

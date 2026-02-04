@@ -1,0 +1,164 @@
+.leaderboard-container {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0;
+  color: var(--text-primary);
+}
+
+.leaderboard-title {
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  margin-bottom: 20px;
+  text-align: center;
+}
+
+.teams-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 20px;
+}
+
+.team-card {
+  background: var(--bg-glass);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-xl);
+  padding: 22px;
+  transition: all var(--transition);
+}
+
+.team-card:hover {
+  border-color: var(--border);
+  box-shadow: var(--shadow-lg);
+  transform: translateY(-2px);
+}
+
+.team-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 16px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.rank {
+  flex-shrink: 0;
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--bg-elevated);
+  color: var(--text-secondary);
+  font-size: 0.8125rem;
+  font-weight: 700;
+  border-radius: var(--radius);
+}
+
+.team-name {
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.team-stats-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.stat-box {
+  background: var(--bg-elevated);
+  padding: 12px;
+  border-radius: var(--radius);
+  text-align: center;
+}
+
+.stat-label {
+  display: block;
+  font-size: 0.6875rem;
+  font-weight: 500;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  margin-bottom: 4px;
+}
+
+.stat-value {
+  font-size: 1.125rem;
+  font-weight: 700;
+  color: var(--accent);
+}
+
+.squad-section {
+  background: var(--bg-elevated);
+  border-radius: var(--radius);
+  padding: 14px;
+}
+
+.squad-title {
+  font-size: 0.6875rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  margin-bottom: 12px;
+}
+
+.players-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  max-height: 240px;
+  overflow-y: auto;
+}
+
+.player-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 12px;
+  background: var(--bg-surface);
+  border-radius: var(--radius);
+  font-size: 0.875rem;
+  transition: background 0.15s;
+}
+
+.player-row:hover {
+  background: var(--border-subtle);
+}
+
+.player-name {
+  font-weight: 500;
+  color: var(--text-primary);
+}
+
+.player-details {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--accent);
+}
+
+/* Team accent colors (subtle) */
+.team-card[data-team="Chennai Super Kings"] .rank { background: rgba(253, 185, 19, 0.2); color: #fdb913; }
+.team-card[data-team="Mumbai Indians"] .rank { background: rgba(0, 75, 160, 0.2); color: #4d9fff; }
+.team-card[data-team="Royal Challengers Bangalore"] .rank { background: rgba(236, 28, 36, 0.2); color: #ec1c24; }
+.team-card[data-team="Kolkata Knight Riders"] .rank { background: rgba(58, 34, 93, 0.2); color: #9f7aea; }
+.team-card[data-team="Delhi Capitals"] .rank { background: rgba(0, 120, 188, 0.2); color: #0078bc; }
+.team-card[data-team="Punjab Kings"] .rank { background: rgba(237, 27, 36, 0.2); color: #ed1b24; }
+.team-card[data-team="Rajasthan Royals"] .rank { background: rgba(255, 20, 147, 0.2); color: #ff69b4; }
+.team-card[data-team="Sunrisers Hyderabad"] .rank { background: rgba(255, 130, 42, 0.2); color: #ff822a; }
+.team-card[data-team="Gujarat Titans"] .rank { background: rgba(27, 33, 51, 0.3); color: #94a3b8; }
+.team-card[data-team="Lucknow Super Giants"] .rank { background: rgba(167, 213, 230, 0.2); color: #a7d5e6; }
+
+@media (max-width: 640px) {
+  .teams-grid {
+    grid-template-columns: 1fr;
+  }
+}
